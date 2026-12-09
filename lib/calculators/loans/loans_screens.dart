@@ -866,9 +866,9 @@ class _EmiVsRentScreenState extends State<EmiVsRentScreen> {
   final _engine = CalculationEngine.instance.interestLoan;
   double _price = 7500000;
   double _down = 1500000;
-  double _loanRate = 8.75;
+  final double _loanRate = 8.75;
   double _rent = 25000;
-  double _invReturn = 11.0;
+  final double _invReturn = 11.0;
   int _years = 15;
 
   late final _priceCtrl = TextEditingController(text: '7500000');

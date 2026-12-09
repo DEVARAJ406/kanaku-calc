@@ -59,7 +59,7 @@ class DbHelper {
   Future<int> insertHistory(CalculationHistoryItem item) async {
     try {
       final db = await database;
-      return db.insert('calculation_history', item.toMap()..remove('id'));
+      return await db.insert('calculation_history', item.toMap()..remove('id'));
     } catch (_) {
       return -1;
     }
@@ -137,7 +137,7 @@ class DbHelper {
   Future<int> insertGoal(FinancialGoal goal) async {
     try {
       final db = await database;
-      return db.insert('financial_goals', goal.toMap()..remove('id'));
+      return await db.insert('financial_goals', goal.toMap()..remove('id'));
     } catch (_) {
       return -1;
     }
