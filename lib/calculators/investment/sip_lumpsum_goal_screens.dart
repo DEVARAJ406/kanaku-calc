@@ -416,8 +416,14 @@ class _WealthProjectionScreenState extends State<WealthProjectionScreen> {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        const Text('Contribution Timing',
-                            style: TextStyle(fontWeight: FontWeight.w600)),
+                        const Expanded(
+                          child: Text(
+                            'Contribution Timing',
+                            style: TextStyle(fontWeight: FontWeight.w600),
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                        const SizedBox(width: 8),
                         SegmentedButton<SipTiming>(
                           segments: const [
                             ButtonSegment(

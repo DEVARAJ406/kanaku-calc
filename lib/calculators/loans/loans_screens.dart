@@ -287,8 +287,14 @@ class _EmiLoanCalculatorScreenState extends State<EmiLoanCalculatorScreen> {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      const Text('Amortization Schedule',
-                          style: TextStyle(fontWeight: FontWeight.w700)),
+                      const Expanded(
+                        child: Text(
+                          'Amortization Schedule',
+                          style: TextStyle(fontWeight: FontWeight.w700),
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                      const SizedBox(width: 8),
                       SegmentedButton<bool>(
                         segments: const [
                           ButtonSegment(value: true, label: Text('Monthly')),

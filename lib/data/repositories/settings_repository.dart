@@ -17,42 +17,48 @@ class SettingsRepository {
   static const _kOnboarded = 'kc_onboarded';
 
   Future<AppSettingsState> load() async {
-    final prefs = await SharedPreferences.getInstance();
-    final themeStr = prefs.getString(_kTheme) ?? 'system';
-    final themeMode = switch (themeStr) {
-      'light' => ThemeMode.light,
-      'dark' => ThemeMode.dark,
-      _ => ThemeMode.system,
-    };
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final themeStr = prefs.getString(_kTheme) ?? 'system';
+      final themeMode = switch (themeStr) {
+        'light' => ThemeMode.light,
+        'dark' => ThemeMode.dark,
+        _ => ThemeMode.system,
+      };
 
-    return AppSettingsState(
-      languageCode: prefs.getString(_kLang) ?? 'en',
-      themeMode: themeMode,
-      currencyCode: prefs.getString(_kCurrency) ?? 'INR',
-      indianNumberFormat: prefs.getBool(_kIndianFmt) ?? true,
-      decimalPrecision: prefs.getInt(_kDecimals) ?? 0,
-      hapticEnabled: prefs.getBool(_kHaptic) ?? true,
-      soundEnabled: prefs.getBool(_kSound) ?? true,
-      isPremium: prefs.getBool(_kPremium) ?? false,
-      onboardingCompleted: prefs.getBool(_kOnboarded) ?? false,
-    );
+      return AppSettingsState(
+        languageCode: prefs.getString(_kLang) ?? 'en',
+        themeMode: themeMode,
+        currencyCode: prefs.getString(_kCurrency) ?? 'INR',
+        indianNumberFormat: prefs.getBool(_kIndianFmt) ?? true,
+        decimalPrecision: prefs.getInt(_kDecimals) ?? 0,
+        hapticEnabled: prefs.getBool(_kHaptic) ?? true,
+        soundEnabled: prefs.getBool(_kSound) ?? true,
+        isPremium: prefs.getBool(_kPremium) ?? false,
+        onboardingCompleted: prefs.getBool(_kOnboarded) ?? false,
+      );
+    } catch (_) {
+      return const AppSettingsState();
+    }
   }
 
   Future<void> save(AppSettingsState state) async {
-    final prefs = await SharedPreferences.getInstance();
-    final themeStr = switch (state.themeMode) {
-      ThemeMode.light => 'light',
-      ThemeMode.dark => 'dark',
-      ThemeMode.system => 'system',
-    };
-    await prefs.setString(_kLang, state.languageCode);
-    await prefs.setString(_kTheme, themeStr);
-    await prefs.setString(_kCurrency, state.currencyCode);
-    await prefs.setBool(_kIndianFmt, state.indianNumberFormat);
-    await prefs.setInt(_kDecimals, state.decimalPrecision);
-    await prefs.setBool(_kHaptic, state.hapticEnabled);
-    await prefs.setBool(_kSound, state.soundEnabled);
-    await prefs.setBool(_kPremium, state.isPremium);
-    await prefs.setBool(_kOnboarded, state.onboardingCompleted);
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final themeStr = switch (state.themeMode) {
+        ThemeMode.light => 'light',
+        ThemeMode.dark => 'dark',
+        ThemeMode.system => 'system',
+      };
+      await prefs.setString(_kLang, state.languageCode);
+      await prefs.setString(_kTheme, themeStr);
+      await prefs.setString(_kCurrency, state.currencyCode);
+      await prefs.setBool(_kIndianFmt, state.indianNumberFormat);
+      await prefs.setInt(_kDecimals, state.decimalPrecision);
+      await prefs.setBool(_kHaptic, state.hapticEnabled);
+      await prefs.setBool(_kSound, state.soundEnabled);
+      await prefs.setBool(_kPremium, state.isPremium);
+      await prefs.setBool(_kOnboarded, state.onboardingCompleted);
+    } catch (_) {}
   }
 }

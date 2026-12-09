@@ -271,11 +271,13 @@ class _HomeScreenState extends State<HomeScreen> {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text(
-                            loc.t('financial_dashboard'),
-                            style: const TextStyle(
-                              fontSize: 15.5,
-                              fontWeight: FontWeight.w800,
+                          Expanded(
+                            child: Text(
+                              loc.t('financial_dashboard'),
+                              style: const TextStyle(
+                                fontSize: 15.5,
+                                fontWeight: FontWeight.w800,
+                              ),
                             ),
                           ),
                           Icon(Icons.insights_rounded, color: cs.secondary),
@@ -400,7 +402,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   crossAxisCount: 2,
                   crossAxisSpacing: 10,
                   mainAxisSpacing: 10,
-                  childAspectRatio: 2.25,
+                  mainAxisExtent: 76,
                 ),
                 itemCount: CalculatorCatalog.categories.length + 1,
                 itemBuilder: (_, idx) {

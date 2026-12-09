@@ -212,44 +212,33 @@ class _NormalScientificCalculatorScreenState
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(loc.t('calc_normal')),
+        title: Text(
+          loc.t('calc_normal'),
+          overflow: TextOverflow.ellipsis,
+        ),
         actions: [
-          TextButton.icon(
-            onPressed: () {
-              _feedback();
-              setState(() => _isScientific = !_isScientific);
-            },
-            icon: Icon(
-              _isScientific ? Icons.science : Icons.science_outlined,
-              size: 18,
+          Padding(
+            padding: const EdgeInsets.only(right: 4),
+            child: ActionChip(
+              avatar: Icon(
+                _isScientific ? Icons.science : Icons.science_outlined,
+                size: 16,
+              ),
+              label: Text(
+                _isScientific ? 'SCI' : 'BASIC',
+                style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
+              ),
+              visualDensity: VisualDensity.compact,
+              onPressed: () {
+                _feedback();
+                setState(() => _isScientific = !_isScientific);
+              },
             ),
-            label: Text(_isScientific ? 'SCI' : 'BASIC'),
           ),
           IconButton(
             tooltip: 'Session History',
             icon: const Icon(Icons.history_rounded),
             onPressed: _showHistorySheet,
-          ),
-          IconButton(
-            tooltip: 'Copy',
-            icon: const Icon(Icons.copy_rounded),
-            onPressed: () {
-              final text = _livePreview.isNotEmpty ? _livePreview : _expression;
-              if (text.isEmpty) return;
-              Clipboard.setData(ClipboardData(text: text));
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('Copied to clipboard')),
-              );
-            },
-          ),
-          IconButton(
-            tooltip: loc.t('share'),
-            icon: const Icon(Icons.share_outlined),
-            onPressed: () {
-              if (_expression.isEmpty) return;
-              Share.share('Kanaku Calc: $_expression'
-                  '${_livePreview.isNotEmpty ? ' = $_livePreview' : ''}');
-            },
           ),
           IconButton(
             icon: Icon(
@@ -259,6 +248,24 @@ class _NormalScientificCalculatorScreenState
               color: widget.isFavorite ? Colors.amber : null,
             ),
             onPressed: widget.onToggleFavorite,
+          ),
+          PopupMenuButton<String>(
+            onSelected: (val) {
+              final text = _livePreview.isNotEmpty ? _livePreview : _expression;
+              if (val == 'copy' && text.isNotEmpty) {
+                Clipboard.setData(ClipboardData(text: text));
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('Copied to clipboard')),
+                );
+              } else if (val == 'share' && _expression.isNotEmpty) {
+                Share.share('Kanaku Calc: $_expression'
+                    '${_livePreview.isNotEmpty ? ' = $_livePreview' : ''}');
+              }
+            },
+            itemBuilder: (_) => [
+              const PopupMenuItem(value: 'copy', child: Text('Copy Result')),
+              PopupMenuItem(value: 'share', child: Text(loc.t('share'))),
+            ],
           ),
         ],
       ),
